@@ -1,13 +1,11 @@
 .game {
-  min-height: 100vh;
-  padding: clamp(2rem, 8vh, 5rem) 1rem 3rem;
-  background: #191918;
-  color: #f4f3f1;
+  padding-top: max(clamp(1rem, 6vh, 5rem), env(safe-area-inset-top));
 }
 
 .game__content {
   display: grid;
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.875rem, 3vh, 1.25rem);
   max-width: 36rem;
   margin-inline: auto;
 }
@@ -21,7 +19,7 @@
 
 .game__stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
   gap: 0.75rem;
   margin: 0;
   text-align: center;
@@ -30,7 +28,7 @@
 .game__stats div,
 .game__result,
 .game .word-chain {
-  padding: 1rem;
+  padding: clamp(0.625rem, 3vw, 1rem);
   border: 1px solid #4a4843;
   border-radius: 0.75rem;
   background: #232321;
@@ -167,4 +165,26 @@
   justify-content: center;
   gap: 0.5rem;
   margin-top: 0.5rem;
+}
+
+@media (max-width: 24rem) {
+  .game__controls,
+  .game__result-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 36rem) and (max-height: 30rem) {
+  .game__content {
+    max-width: 60rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .game h1,
+  .game__result,
+  .game .word-chain {
+    grid-column: 1 / -1;
+  }
 }

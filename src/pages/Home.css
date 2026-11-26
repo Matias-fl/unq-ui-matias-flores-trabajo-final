@@ -1,16 +1,13 @@
 .home {
-  position: relative;
-  min-height: 100vh;
-  padding: clamp(5rem, 12vh, 7rem) 1rem 3rem;
-  background: #191918;
-  color: #f4f3f1;
+  padding-top: max(0.75rem, env(safe-area-inset-top));
   text-align: center;
 }
 
 .home__content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.875rem, 3vh, 1.25rem);
   max-width: 42rem;
   margin-inline: auto;
 }
@@ -49,7 +46,7 @@
 
 .home__play {
   margin-top: 0.25rem;
-  min-width: 10rem;
+  min-width: min(10rem, 100%);
   padding: 0.7rem 1.25rem;
   border: 0;
   border-radius: 0.65rem;
@@ -151,10 +148,8 @@
 }
 .home .word-tiles li:last-child .word-tiles__word { border-color: #80b0ff; }
 .home__rules {
-  position: absolute;
-  top: 1rem;
-  right: 1.25rem;
   display: flex;
+  margin: 0 0 clamp(0.75rem, 5vh, 3.5rem) auto;
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.85rem;
@@ -174,8 +169,12 @@
   font-size: 0.75rem;
 }
 .rules-dialog {
-  width: min(28rem, calc(100% - 2rem));
-  padding: 1.5rem;
+  width: min(28rem, calc(100% - 2 * var(--page-gutter) - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 4vw, 1.5rem);
   border: 1px solid #41413f;
   border-radius: 1rem;
   background: #232322;
@@ -188,8 +187,8 @@
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 0;
   background: transparent;
   color: inherit;
@@ -200,3 +199,7 @@
 .rules-dialog li { margin-bottom: 0.85rem; padding-left: 0.35rem; }
 .rules-dialog li::marker { color: #a2c6ff; font-weight: 600; }
 .rules-dialog .home__play { width: 100%; }
+
+@media (max-width: 24rem) {
+  .home__play { width: 100%; }
+}
