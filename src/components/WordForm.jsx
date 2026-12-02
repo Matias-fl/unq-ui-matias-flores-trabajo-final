@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 
-export default function WordForm({ input, error, isValidating, lastLetter, hasStarted, onChange, onSubmit }) {
+export default function WordForm({ input, error, isValidating, lastWord, onChange, onSubmit }) {
   const inputRef = useRef(null)
+  const lastLetter = lastWord?.at(-1)
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -9,31 +10,37 @@ export default function WordForm({ input, error, isValidating, lastLetter, hasSt
     onSubmit()
   }
 
+  let inputState = ''
+  if (error) inputState = ' word-form__input--error'
+  else if (lastWord) inputState = ' word-form__input--active'
+
   return (
-    <form className="game__form" onSubmit={handleSubmit}>
+    <form className="word-form" onSubmit={handleSubmit}>
       <label htmlFor="game-word">
         {lastLetter
-          ? <>Escribí una palabra que empiece con <strong>«{lastLetter}»</strong></>
-          : 'Escribí tu primera palabra'}
+          ? <>Avanzá con una palabra que empiece con <strong>«{lastLetter}»</strong></>
+          : 'Escribí cualquier palabra para empezar'}
       </label>
-      <div className="game__controls">
-        <input
-          id="game-word"
-          ref={inputRef}
-          autoFocus
-          value={input}
-          onChange={(event) => onChange(event.target.value)}
-          autoComplete="off"
-          spellCheck={false}
-          readOnly={isValidating}
-          aria-describedby="game-feedback"
-        />
-        <button className="game__button" type="submit" disabled={isValidating || !input.trim()}>
-          Enviar
-        </button>
-      </div>
-      <p id="game-feedback" className={error ? 'game__feedback game__feedback--error' : 'game__feedback'} role="status">
-        {isValidating ? 'Validando palabra…' : error || (!hasStarted && 'El tiempo empieza apenas escribas.')}
+      <input
+        id="game-word"
+        ref={inputRef}
+        className={`word-form__input${inputState}`}
+        autoFocus
+        value={input}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={lastLetter ? `${lastLetter}…` : 'por ejemplo: casa'}
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        readOnly={isValidating}
+        aria-invalid={Boolean(error)}
+        aria-describedby="game-feedback"
+      />
+      <button className="button" type="submit" disabled={isValidating || !input.trim()}>
+        {isValidating ? 'Validando…' : lastWord ? 'Validar' : 'Jugar'}
+      </button>
+      <p id="game-feedback" className="status status--error" role="status">
+        {error && `${error} No avanzás y el reloj sigue.`}
       </p>
     </form>
   )
