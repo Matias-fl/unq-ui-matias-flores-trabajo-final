@@ -2,6 +2,11 @@ import { useState } from 'react'
 import Api from '../services/Api.js'
 import { getWordError, normalizeWord } from '../utils/gameRules.js'
 
+
+function isTimeOver(deadline) {
+  return deadline !== null && performance.now() >= deadline
+}
+
 export function useValidateWord() {
   const [input, setInput] = useState('')
   const [usedWords, setUsedWords] = useState([])
@@ -15,7 +20,7 @@ export function useValidateWord() {
 
   async function validateWord(deadline) {
     const word = normalizeWord(input)
-    if (!word || isValidating || deadline === null || performance.now() >= deadline) return null
+    if (!word || isValidating || isTimeOver(deadline)) return null
 
     const wordError = getWordError(word, usedWords)
     setError(wordError)
@@ -28,19 +33,18 @@ export function useValidateWord() {
         throw new Error('Respuesta inválida del diccionario')
       }
 
-      const validatedAt = performance.now()
-      if (validatedAt >= deadline) return null
+      if (isTimeOver(deadline)) return null
 
       if (!result.exists) {
-        setError('La palabra no existe en el diccionario.')
+        setError(`«${word}» no existe en el diccionario.`)
         return null
       }
 
       setUsedWords((previous) => [...previous, word])
       setInput('')
-      return validatedAt
+      return performance.now()
     } catch {
-      if (performance.now() < deadline) {
+      if (!isTimeOver(deadline)) {
         setError('No pudimos consultar el diccionario. Volvé a intentar.')
       }
       return null
