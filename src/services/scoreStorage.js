@@ -1,5 +1,6 @@
+export const SCORE_LIMIT = 10
+
 const STORAGE_KEY = 'palabras-encadenadas-scores'
-const SCORE_LIMIT = 10
 
 export function readScores() {
   try {
@@ -12,6 +13,10 @@ export function readScores() {
         && entry.playerName.trim()
         && Number.isInteger(entry.score)
         && entry.score >= 0)
+      .map((entry) => ({
+        ...entry,
+        wordCount: Number.isInteger(entry.wordCount) ? entry.wordCount : null,
+      }))
       .sort((first, second) => second.score - first.score)
       .slice(0, SCORE_LIMIT)
   } catch {
