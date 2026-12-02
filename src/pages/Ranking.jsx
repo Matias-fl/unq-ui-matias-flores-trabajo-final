@@ -61,7 +61,7 @@ export default function Ranking({ scores, highlightId, onBack }) {
                 {scores.map(({ id, playerName, score, wordCount }, index) => (
                   <tr key={id} className={id === highlightId ? 'ranking__row--last' : undefined}>
                     <td className="ranking__rank">{index + 1}</td>
-                    <td>
+                    <td className="ranking__player">
                       {playerName}
                       {id === highlightId && <span className="ranking__badge">última partida</span>}
                     </td>

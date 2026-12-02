@@ -52,7 +52,7 @@ export default function Home({ scores, initialName, onPlay, onRanking }) {
           <div>
             <h1>Palabras<br />encadenadas</h1>
             <p className="home__lead">
-              Formá la cadena más larga que puedas antes de que se acabe el tiempo, 
+              Formá la cadena más larga que puedas antes de que se acabe el tiempo. 
               Tenés {TURN_SECONDS} segundos por turno.
             </p>
           </div>

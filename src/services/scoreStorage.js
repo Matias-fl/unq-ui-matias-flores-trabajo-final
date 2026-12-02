@@ -36,5 +36,6 @@ export function saveScores(scores) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(scores))
   } catch {
+     // Sin localStorage disponible: el ranking no se guarda.
   }
 }

@@ -60,7 +60,7 @@ input {
     max(var(--page-gutter), env(safe-area-inset-right))
     max(1.5rem, env(safe-area-inset-bottom))
     max(var(--page-gutter), env(safe-area-inset-left));
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .brand {
@@ -143,6 +143,7 @@ input {
 
 .link-button {
   min-height: 2.75rem;
+  white-space: nowrap;
   padding: 0;
   border: 0;
   background: none;

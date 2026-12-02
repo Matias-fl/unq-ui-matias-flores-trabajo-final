@@ -82,8 +82,8 @@
 .path-node {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  max-width: 46%;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   background: var(--done);
@@ -91,8 +91,24 @@
   font-size: clamp(1rem, 2.2vw, 1.375rem);
   font-weight: 800;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   box-shadow: 0 5px 0 var(--done-shadow);
+}
+
+.path-node,
+.path-board__flag {
+  width: max-content;
+  hyphens: auto;
+}
+
+/* Ancho máximo de cada casillero*/
+.path-board__track--cols-3 :is(.path-node, .path-board__flag) { max-width: 31%; }
+.path-board__track--cols-2 :is(.path-node, .path-board__flag) { max-width: 44%; }
+
+.path-node--long {
+  padding-inline: 0.75rem;
+  font-size: clamp(0.8125rem, 1.8vw, 1.125rem);
 }
 
 .path-node--newest {
@@ -123,7 +139,8 @@
   color: var(--bg);
   font-size: 1rem;
   font-weight: 900;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .path-board__slot {

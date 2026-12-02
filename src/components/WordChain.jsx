@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './WordChain.css'
 
 const ROW_HEIGHT = 112
+const LONG_WORD = 9
 const TOP_OFFSET = 44
 const NARROW_QUERY = '(max-width: 40rem)'
 const COLUMN_X = {
@@ -68,7 +69,7 @@ export default function WordChain({ words, lastLetter, isFinished }) {
     <section className="path-board" aria-labelledby="path-board-title">
       <h2 id="path-board-title" className="path-board__title">{title}</h2>
       <div className="path-board__scroll">
-        <div className="path-board__track" style={{ height }}>
+        <div className={`path-board__track path-board__track--cols-${columns}`} style={{ height }}>
           {roadSegments.map(({ direction, style }, index) => (
             <span key={`road-${index}`} className={`path-road path-road--${direction}`} style={style} aria-hidden="true" />
           ))}
@@ -86,10 +87,15 @@ export default function WordChain({ words, lastLetter, isFinished }) {
             {words.map((word, index) => {
               const { x, y } = slots[index]
               const isNewest = !isFinished && index === words.length - 1
+              const className = [
+                'path-node',
+                word.length > LONG_WORD && 'path-node--long',
+                isNewest && 'path-node--newest',
+              ].filter(Boolean).join(' ')
               return (
                 <li
                   key={word}
-                  className={isNewest ? 'path-node path-node--newest' : 'path-node'}
+                  className={className}
                   style={{ left: `${x}%`, top: y }}
                 >
                   {word}
